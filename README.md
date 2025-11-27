@@ -1,26 +1,39 @@
-# Landscape Geometry Optimization
+# 🌄 Landscape Geometry Optimization
 
-A **rigorous framework** for analyzing neural-network loss-landscape geometry and its relationship to optimization dynamics, generalization, and architecture design.
+This project explores how neural network loss surfaces behave during training — focusing on the connection between **loss geometry**, **optimization dynamics**, and **generalization ability**.
 
 ---
 
-## Overview
+## 📌 What’s Inside
 
-This repository implements a complete pipeline for **loss-landscape geometry**, **curvature analysis**, and **optimization-dynamics** exploration for neural networks.
+This repository contains a full workflow to train models and analyze their surrounding loss landscape.  
+It includes tools for:
 
-It provides:
+- **Model architectures**
+  - `src/models/models.py`
+  - Includes a lightweight MLP and a compact ResNet-20 variant
 
-* Model definitions: **MLP**, **ResNet20** (`src/models/models.py`)
-* Training utilities: SGD training, evaluation, checkpointing (`src/training/trainer.py`)
-* Landscape analysis tools:
+- **Training utilities**
+  - `src/training/trainer.py`
+  - SGD-based training loop with checkpoint saving and evaluation
 
-  * **Hessian eigenvalue** computation (power iteration)
-  * **1-D weight interpolation** plots (line-search loss curves)
-  * **2-D contour maps** of local loss geometry
-* A full experiment driver:
-  **`experiments/train_and_analyze.py`**
-* A standalone **dataset builder** script:
-  **`data_preparation.py`** (located in project root)
+- **Landscape analysis**
+  - Hessian computation using power iteration
+  - 1D loss interpolation along random directions
+  - 2D loss contour visualizations for local geometry
+
+- **Experiment runner**
+  - `experiments/train_and_analyze.py`
+  - Automates training + landscape analysis in one script
+
+- **Dataset builder**
+  - `data_preparation.py` (in root directory)
+  - Handles CIFAR-10 loading, preprocessing, and synthetic samples
+
+---
+
+This structure makes it easy to experiment with architectures, compare optimization behaviors, and visualize how different solutions shape the landscape.
+
 
 ---
 
